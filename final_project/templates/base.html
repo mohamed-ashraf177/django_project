@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+{% include "parts/navbars.html" %}    
+<head>
+        {% block title %}
+        {% endblock %}
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+        <style>
+            
+        </style>
+    </head>
+    <body>
+        
+        <!-- Main Content -->
+        <main class="main-content container mt-4">
+            {% block content %}
+            {% endblock %}
+        </main>
+        
+    </body>
+    {% include "parts/footer.html" %}
+</html>
+

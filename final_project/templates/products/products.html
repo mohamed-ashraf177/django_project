@@ -1,0 +1,395 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- <div class="row mb-4">
+        <div class="col">
+            <h2 class="display-4">All Products</h2>
+        </div>
+        <div class="col-auto">
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    Sort by
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                    <li><a class="dropdown-item" href="?sort=recent">Recently Added</a></li> 
+                    <li><a class="dropdown-item" href="?sort=price_asc">Price: Low to High</a></li>
+                    <li><a class="dropdown-item" href="?sort=price_desc">Price: High to Low</a></li>
+                    <li><a class="dropdown-item" href="?sort=name">Name</a></li>
+                    <li><a class="dropdown-item" href="?sort=stock">Stock Status</a></li>
+                </ul>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <h2>Electronics</h2>
+        {% for product in electronics %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top object-fit-cover h-200" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="placeholder">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-truncate">{{ product.name }}</h5>
+                    <p class="card-text small">{{ product.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                        {% if product.quantity > 0 %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'product' 'electronics' product.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        {% if product.quantity > 0 %}
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> No products available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <h2>Computers</h2>
+        {% for product in computers %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top object-fit-cover h-200" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="placeholder">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-truncate">{{ product.name }}</h5>
+                    <p class="card-text small">{{ product.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                        {% if product.quantity > 0 %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'product' 'computers' product.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        {% if product.quantity > 0 %}
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> No products available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <h2>Fashion</h2>
+        {% for product in fashion %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top object-fit-cover h-200" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="placeholder">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-truncate">{{ product.name }}</h5>
+                    <p class="card-text small">{{ product.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                        {% if product.quantity > 0 %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'product' 'fashion' product.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        {% if product.quantity > 0 %}
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> No products available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <h2>Grocery</h2>
+        {% for product in grocery %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top object-fit-cover h-200" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="placeholder">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-truncate">{{ product.name }}</h5>
+                    <p class="card-text small">{{ product.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                        {% if product.quantity > 0 %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'product' 'grocery' product.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        {% if product.quantity > 0 %}
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> No products available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <h2>Books</h2>
+        {% for product in books %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top object-fit-cover h-200" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="placeholder">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-truncate">{{ product.name }}</h5>
+                    <p class="card-text small">{{ product.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                        {% if product.quantity > 0 %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'product' 'books' product.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        {% if product.quantity > 0 %}
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> No products available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <h2>Cars</h2>
+        {% for product in cars %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top object-fit-cover h-200" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="placeholder">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-truncate">{{ product.name }}</h5>
+                    <p class="card-text small">{{ product.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                        {% if product.quantity > 0 %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'product' 'cars' product.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        {% if product.quantity > 0 %}
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> No products available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <h2>Games</h2>
+        {% for product in games %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top object-fit-cover h-200" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="placeholder">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-truncate">{{ product.name }}</h5>
+                    <p class="card-text small">{{ product.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                        {% if product.quantity > 0 %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'product' 'games' product.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        {% if product.quantity > 0 %}
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> No products available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+
+
+
+    {% if products.has_other_pages %}
+    <nav aria-label="Product pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if products.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ products.previous_page_number }}">Previous</a>
+            </li>
+            {% endif %}
+            
+            {% for num in products.paginator.page_range %}
+            <li class="page-item {% if products.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if products.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ products.next_page_number }}">Next</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+<style>
+body, .display-4, .card-title, .card-text, .btn, .dropdown-item, .page-link, .alert {
+    font-family: 'Inter', Arial, sans-serif;
+}
+.h-200 {
+    height: 200px;
+}
+.hover-card {
+    transition: transform 0.2s;
+}
+.hover-card:hover {
+    transform: translateY(-5px);
+}
+</style>
+{% endblock %}

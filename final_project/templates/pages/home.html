@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}    
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h1 class="card-title text-center mb-4">Welcome to Our Shop!</h1>
+                    <p class="card-text fs-5">
+                        Discover a wide range of quality products at unbeatable prices. Our shop offers the latest in electronics, fashion, home essentials, and more. Enjoy a seamless shopping experience with fast delivery and excellent customer service.
+                    </p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item">Wide selection of products</li>
+                        <li class="list-group-item">Affordable prices</li>
+                        <li class="list-group-item">Secure payment options</li>
+                        <li class="list-group-item">Fast and reliable shipping</li>
+                        <li class="list-group-item">Friendly customer support</li>
+                    </ul>
+                    <div class="text-center">
+                        <a href="{% url 'products' %}" class="btn btn-primary btn-lg">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 d-flex align-items-center justify-content-center">
+            <!-- Shipping animation using SVG and CSS keyframes -->
+            <div class="text-center">
+                <div class="truck-animation">
+                    <svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="30" width="60" height="30" rx="6" fill="#0d6efd"/>
+                        <rect x="80" y="40" width="25" height="20" rx="4" fill="#6c757d"/>
+                        <circle cx="35" cy="65" r="7" fill="#212529"/>
+                        <circle cx="90" cy="65" r="7" fill="#212529"/>
+                        <rect x="35" y="38" width="20" height="6" rx="2" fill="#fff"/>
+                        <rect x="85" y="45" width="10" height="4" rx="1" fill="#fff"/>
+                        <rect x="60" y="50" width="15" height="4" rx="1" fill="#fff"/>
+                    </svg>
+                </div>
+                <p class="mt-3 fw-bold">Fast & Reliable Shipping!</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Animate.css CDN for animation effects -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<style>
+.truck-animation {
+    display: inline-block;
+    animation: truckMove 2.5s linear infinite;
+}
+@keyframes truckMove {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(30px); }
+    100% { transform: translateX(0); }
+}
+</style>
+{% endblock %}
