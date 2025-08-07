@@ -5,24 +5,26 @@ from .models import Electronics, Grocery, Fashion, Books, Games, Cars, Computers
 # Create your views here.
 
 def products(request):
-    electronics = Electronics.objects.all()
-    grocery = Grocery.objects.all()
-    fashion = Fashion.objects.all()
-    books = Books.objects.all()
-    games = Games.objects.all()
-    cars = Cars.objects.all()
-    computers = Computers.objects.all()
-    context = {
-        'electronics': electronics,
-        'grocery': grocery,
-        'fashion': fashion,
-        'books': books,
-        'games': games,
-        'cars': cars,
-        'computers': computers
+    product_models = {
+        'electronics': Electronics,
+        'grocery': Grocery,
+        'fashion': Fashion,
+        'books': Books,
+        'games': Games,
+        'cars': Cars,
+        'computers': Computers
     }
-    return render(request, 'products/products.html', context)
 
+    context = {}
+    name_query = request.GET.get('name')
+
+    for category, model in product_models.items():
+        queryset = model.objects.all()
+        if name_query:
+            queryset = queryset.filter(name__icontains=name_query)
+        context[category] = queryset
+
+    return render(request, 'products/products.html', context)
 
 
 
