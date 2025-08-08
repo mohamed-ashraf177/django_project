@@ -19,7 +19,7 @@ def products(request):
     name_query = request.GET.get('name')
 
     for category, model in product_models.items():
-        queryset = model.objects.all()
+        queryset = model.objects.all().order_by('-created')
         if name_query:
             queryset = queryset.filter(name__icontains=name_query)
         context[category] = queryset
