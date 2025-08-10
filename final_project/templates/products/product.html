@@ -84,13 +84,7 @@
                             {% else %}
                                 <span class="badge bg-gradient bg-danger">Inactive</span>
                             {% endif %}
-                        </li>
-                        {% if product.created %}
-                        <li class="list-group-item">
-                            <i class="bi bi-calendar-heart text-pink"></i>
-                            <strong>Created:</strong> {{ product.created }}
-                        </li>
-                        {% endif %}
+                        </li>                       
                     </ul>
                     <a href="{% url 'products' %}" class="btn btn-back px-4 py-2">
                         <i class="bi bi-arrow-left-circle"></i> Back to Products
