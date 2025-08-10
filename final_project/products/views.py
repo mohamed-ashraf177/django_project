@@ -14,10 +14,20 @@ def products(request):
         'cars': Cars,
         'computers': Computers,
     }
-    context = {
-        name: model.objects.all().order_by('-created')
-        for name, model in model_map.items()
-    }
+    
+    search_query = request.GET.get('name')
+    
+    if search_query:
+        context = {
+            name: model.objects.filter(name__icontains=search_query).order_by('-created')
+            for name, model in model_map.items()
+        }
+    else:
+        context = {
+            name: model.objects.all().order_by('-created')
+            for name, model in model_map.items()
+        }
+        
     return render(request, 'products/products.html', context)
 
 
