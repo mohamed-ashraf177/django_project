@@ -1,0 +1,19 @@
+/* body, .display-4, .card-title, .card-text, .btn, .dropdown-item, .page-link, .alert {
+    font-family: 'Inter', Arial, sans-serif;
+}
+.h-200 {
+    height: 200px;
+}
+.hover-card {
+    transition: transform 0.2s;
+}
+.hover-card:hover {
+    transform: translateY(-5px);
+}
+
+.img{
+    
+    height: 320px;
+    width: 180px;
+
+} */

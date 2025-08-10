@@ -23,8 +23,12 @@
         </div>
     </div> -->
 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="category-title">Electronics</h2>
+        </div>
+    </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <h2>Electronics</h2>
         {% for product in electronics %}
         <div class="col">
             <div class="card h-100 shadow-sm hover-card">
@@ -69,8 +73,12 @@
     </div>
 
 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="category-title">Computers</h2>
+        </div>
+    </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <h2>Computers</h2>
         {% for product in computers %}
         <div class="col">
             <div class="card h-100 shadow-sm hover-card">
@@ -117,8 +125,12 @@
 
 
 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="category-title">Fashion</h2>
+        </div>
+    </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <h2>Fashion</h2>
         {% for product in fashion %}
         <div class="col">
             <div class="card h-100 shadow-sm hover-card">
@@ -164,8 +176,12 @@
 
 
 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="category-title">Grocery</h2>
+        </div>
+    </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <h2>Grocery</h2>
         {% for product in grocery %}
         <div class="col">
             <div class="card h-100 shadow-sm hover-card">
@@ -211,8 +227,12 @@
 
 
 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="category-title">Books</h2>
+        </div>
+    </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <h2>Books</h2>
         {% for product in books %}
         <div class="col">
             <div class="card h-100 shadow-sm hover-card">
@@ -257,8 +277,12 @@
     </div>
 
 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="category-title">Cars</h2>
+        </div>
+    </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <h2>Cars</h2>
         {% for product in cars %}
         <div class="col">
             <div class="card h-100 shadow-sm hover-card">
@@ -303,8 +327,12 @@
     </div>
 
 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="category-title">Games</h2>
+        </div>
+    </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <h2>Games</h2>
         {% for product in games %}
         <div class="col">
             <div class="card h-100 shadow-sm hover-card">
@@ -390,6 +418,12 @@ body, .display-4, .card-title, .card-text, .btn, .dropdown-item, .page-link, .al
 }
 .hover-card:hover {
     transform: translateY(-5px);
+}
+.category-title {
+    margin-bottom: 1.5rem; /* Adds space below the title */
+    font-size: 2.25rem; /* Slightly larger font size */
+    font-weight: 600; /* Bolder font weight */
+    color: #333; /* Darker color for better contrast */
 }
 </style>
 {% endblock %}

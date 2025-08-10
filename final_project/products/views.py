@@ -5,7 +5,7 @@ from .models import Electronics, Grocery, Fashion, Books, Games, Cars, Computers
 # Create your views here.
 
 def products(request):
-    product_models = {
+    product_model = {
         'electronics': Electronics,
         'grocery': Grocery,
         'fashion': Fashion,
@@ -18,7 +18,7 @@ def products(request):
     context = {}
     name_query = request.GET.get('name')
 
-    for category, model in product_models.items():
+    for category, model in product_model.items():
         queryset = model.objects.all().order_by('-created')
         if name_query:
             queryset = queryset.filter(name__icontains=name_query)
@@ -37,8 +37,7 @@ def product(request, category, id):
     # This view can be used to display a single product's details
     # You can pass the product ID or slug to fetch the specific product
     
-
-    model_map = {
+    product_model = {
         'electronics': Electronics,
         'grocery': Grocery,
         'fashion': Fashion,
@@ -48,21 +47,8 @@ def product(request, category, id):
         'computers': Computers,
     }
 
-    model = model_map.get(category.lower())
-    product = get_object_or_404(model, id=id)
-    context = {        
-        'name': product.name,
-        'price': getattr(product, 'price', ''),
-        'description': getattr(product, 'description', ''),
-        'image': product.image.url if product.image else None,
-        'quantity': getattr(product, 'quantity', 0),
-        'active': product.active,
-        'created': product.created.strftime('%Y-%m-%d %H:%M:%S') if product.created else None
-
-    }
+    model = product_model.get(category.lower())
+    product_instance = get_object_or_404(model, id=id)
+    context = {'product': product_instance}
     # Render the product detail template with the product context
-
-
-
-
     return render(request, 'products/product.html', context)
