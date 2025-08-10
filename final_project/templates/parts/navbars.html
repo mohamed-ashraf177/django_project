@@ -379,17 +379,6 @@
                             <i class="fas fa-box-open me-1"></i>All Products
                         </a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'categories' %}active{% endif %}" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-list-alt me-1"></i>Categories
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Action</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Another action</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-info-circle me-2"></i>Something else here</a></li>
-                        </ul>
-                    </li>
                     <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}" tabindex="-1" >
                             <i class="fas fa-info-circle me-1"></i>about
@@ -419,65 +408,30 @@
         </div>
         
         <ul class="sidebar-nav">
+            {% for category in categories %}
             <li class="nav-item">
-                <a class="nav-link active" href="#">
+                <a class="nav-link {% if category_name == category|lower %}active{% endif %}" href="{% url 'category' category_name=category|lower %}">
                     <span>
-                        <i class="fas fa-mobile-alt"></i>
-                        Electronics
-                    </span>
-                    <span class="badge">New</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <span>
-                        <i class="fas fa-tshirt"></i>
-                        Fashion
-                    </span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <span>
-                        <i class="fas fa-shopping-basket"></i>
-                        Grocery
+                        {% if category == 'Electronics' %}
+                            <i class="fas fa-mobile-alt"></i>
+                        {% elif category == 'Fashion' %}
+                            <i class="fas fa-tshirt"></i>
+                        {% elif category == 'Grocery' %}
+                            <i class="fas fa-shopping-basket"></i>
+                        {% elif category == 'Books' %}
+                            <i class="fas fa-book"></i>
+                        {% elif category == 'Games' %}
+                            <i class="fas fa-gamepad"></i>
+                        {% elif category == 'Cars' %}
+                            <i class="fas fa-car"></i>
+                        {% elif category == 'Computers' %}
+                            <i class="fas fa-laptop"></i>
+                        {% endif %}
+                        {{ category }}
                     </span>
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <span>
-                        <i class="fas fa-book"></i>
-                        Books
-                    </span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <span>
-                        <i class="fas fa-gamepad"></i>
-                        Games
-                    </span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <span>
-                        <i class="fas fa-car"></i>
-                        Cars
-                    </span>
-                </a>
-            </li>
-    
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <span>
-                        <i class="fas fa-laptop"></i>
-                        Computers
-                    </span>
-                </a>
-            </li>
-           
+            {% endfor %}
         </ul>
 
     

@@ -23,7 +23,6 @@ def products(request):
 
 
 
-
 def product(request, category, id):
     
 
@@ -42,3 +41,18 @@ def product(request, category, id):
     single_product = get_object_or_404(ProductModel, id=id)
     context = {'product': single_product}
     return render(request, 'products/product.html', context)
+
+def category(request, category_name):
+    model_map = {
+        'electronics': Electronics,
+        'grocery': Grocery,
+        'fashion': Fashion,
+        'books': Books,
+        'games': Games,
+        'cars': Cars,
+        'computers': Computers,
+    }
+    Model = model_map.get(category_name.lower())
+    products = Model.objects.all()
+    categories = model_map.keys()
+    return render(request, 'products/category.html', {'products': products, 'category_name': category_name.lower(), 'categories': categories})
