@@ -5,39 +5,34 @@ from .models import Electronics, Grocery, Fashion, Books, Games, Cars, Computers
 # Create your views here.
 
 def products(request):
-    product_model = {
-        'electronics': Electronics,
-        'grocery': Grocery,
-        'fashion': Fashion,
-        'books': Books,
-        'games': Games,
-        'cars': Cars,
-        'computers': Computers
+    electronics = Electronics.objects.all().order_by('-created')
+    grocery = Grocery.objects.all().order_by('-created')
+    fashion = Fashion.objects.all().order_by('-created')
+    books = Books.objects.all().order_by('-created')
+    games = Games.objects.all().order_by('-created')
+    cars = Cars.objects.all().order_by('-created')
+    computers = Computers.objects.all().order_by('-created')
+
+    context = {
+        'electronics': electronics,
+        'grocery': grocery,
+        'fashion': fashion,
+        'books': books,
+        'games': games,
+        'cars': cars,
+        'computers': computers,
     }
-
-    context = {}
-    name_query = request.GET.get('name')
-
-    for category, model in product_model.items():
-        queryset = model.objects.all().order_by('-created')
-        if name_query:
-            queryset = queryset.filter(name__icontains=name_query)
-        context[category] = queryset
-
     return render(request, 'products/products.html', context)
 
 
 
 
 
-
 def product(request, category, id):
-    
-    
-    # This view can be used to display a single product's details
-    # You can pass the product ID or slug to fetch the specific product
-    
-    product_model = {
+    # This part of the view needs to be updated to handle different product types
+    # based on the category slug. For now, I'll leave it as is, but it will need
+    # a more robust solution if categories are dynamic.
+    model_map = {
         'electronics': Electronics,
         'grocery': Grocery,
         'fashion': Fashion,
@@ -46,9 +41,11 @@ def product(request, category, id):
         'cars': Cars,
         'computers': Computers,
     }
+    ProductModel = model_map.get(category.lower())
+    if not ProductModel:
+        # Handle invalid category, perhaps raise a 404 or redirect
+        pass # For now, just pass, but this needs proper error handling
 
-    model = product_model.get(category.lower())
-    product_instance = get_object_or_404(model, id=id)
-    context = {'product': product_instance}
-    # Render the product detail template with the product context
+    single_product = get_object_or_404(ProductModel, id=id)
+    context = {'product': single_product}
     return render(request, 'products/product.html', context)

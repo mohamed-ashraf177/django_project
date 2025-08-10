@@ -58,37 +58,37 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card glass-card shadow-lg border-0">
-                {% if image %}
-                <img src="{{ image }}" class="product-img" alt="{{ name }}">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="product-img" alt="{{ product.name }}">
                 {% else %}
                 <img src="https://via.placeholder.com/600x400?text=No+Image" class="product-img" alt="placeholder">
                 {% endif %}
                 <div class="card-body">
                     <h2 class="card-title mb-2">
-                        <i class="bi bi-stars text-warning"></i> {{ name }}
+                        <i class="bi bi-stars text-warning"></i> {{ product.name }}
                     </h2>
                     <div class="price-tag mb-3">
-                        <i class="bi bi-currency-dollar"></i> {{ price }}
+                        <i class="bi bi-currency-dollar"></i> {{ product.price }}
                     </div>
-                    <p class="card-text text-secondary mb-4">{{ description }}</p>
+                    <p class="card-text text-secondary mb-4">{{ product.description }}</p>
                     <ul class="list-group list-group-flush mb-4">
                         <li class="list-group-item">
                             <i class="bi bi-box-seam text-info"></i>
-                            <strong>Quantity:</strong> {{ quantity }}
+                            <strong>Quantity:</strong> {{ product.quantity }}
                         </li>
                         <li class="list-group-item">
                             <i class="bi bi-lightning-charge text-warning"></i>
                             <strong>Status:</strong>
-                            {% if active %}
+                            {% if product.active %}
                                 <span class="badge bg-gradient bg-success">Active</span>
                             {% else %}
                                 <span class="badge bg-gradient bg-danger">Inactive</span>
                             {% endif %}
                         </li>
-                        {% if created %}
+                        {% if product.created %}
                         <li class="list-group-item">
                             <i class="bi bi-calendar-heart text-pink"></i>
-                            <strong>Created:</strong> {{ created }}
+                            <strong>Created:</strong> {{ product.created }}
                         </li>
                         {% endif %}
                     </ul>
